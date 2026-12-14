@@ -18,7 +18,9 @@ const PORT = process.env.PORT || 5000;
   let server;
   try {
     await connectDB(process.env.MONGO_URI);
-    server = app.listen(PORT, () => console.log(`API running on :${PORT}`));
+    server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`API running on :${PORT}`);
+});
   } catch (error) {
     console.error('Failed to start server:', error.message);
     process.exit(1);
