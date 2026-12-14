@@ -1,0 +1,14 @@
+# MongoDB for local development and tests only.
+# Not a production setup: there is no authentication and it is reachable
+# only from this machine (127.0.0.1).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - campusai-mongo-data:/data/db
+
+volumes:
+  campusai-mongo-data:
